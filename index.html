@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Galaxia - 8 Meses</title>
+    <style>
+        :root {
+            --pink-neon: #ff2d95;
+            --purple-neon: #9d31ff;
+            --bg-dark: #05010a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Fondo de estrellas */
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #05010a 100%);
+            z-index: 1;
+        }
+
+        /* Planeta Central */
+        .universe-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .planet-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .planet {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ff2d95 0%, #4b0082 100%);
+            border-radius: 50%;
+            box-shadow: 
+                inset -20px -20px 50px rgba(0,0,0,0.8),
+                0 0 60px rgba(255, 45, 149, 0.4);
+            z-index: 5;
+            position: relative;
+        }
+
+        /* Anillos de Neón */
+        .ring {
+            position: absolute;
+            border: 4px solid var(--pink-neon);
+            border-radius: 50%;
+            transform: rotateX(75deg);
+            box-shadow: 0 0 20px var(--pink-neon), inset 0 0 20px var(--pink-neon);
+            opacity: 0.7;
+        }
+
+        .ring-1 { width: 320px; height: 320px; animation: pulse 3s infinite; }
+
+        /* Textos */
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(to bottom, #fff, var(--pink-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 45, 149, 0.5));
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--soft-pink);
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .mission-box {
+            margin-top: 20px;
+            max-width: 400px;
+        }
+
+        .mission-title {
+            font-size: 2rem;
+            color: #ffb3d9;
+            text-shadow: 0 0 15px var(--pink-neon);
+            margin-bottom: 10px;
+        }
+
+        /* Astronautas Flotantes */
+        .astronaut {
+            position: absolute;
+            font-size: 50px;
+            filter: drop-shadow(0 0 10px var(--purple-neon));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .astro-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .astro-2 { bottom: 15%; right: 10%; animation-delay: 2s; transform: rotate(15deg); }
+
+        /* Constelaciones */
+        .constellation {
+            position: absolute;
+            width: 150px;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px var(--pink-neon));
+        }
+
+        .btn-constellation {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+
+        .btn-constellation:hover {
+            background: var(--pink-neon);
+            border-color: var(--pink-neon);
+            box-shadow: 0 0 20px var(--pink-neon);
+        }
+
+        /* Animaciones */
+        @keyframes pulse {
+            0%, 100% { transform: rotateX(75deg) scale(1); opacity: 0.7; }
+            50% { transform: rotateX(75deg) scale(1.05); opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: blink var(--t) infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <div class="universe-container">
+        <div class="subtitle">EDICIÓN ULTRA 💜💜✨</div>
+        <h1>Nuestra Galaxia 💜</h1>
+
+        <div class="planet-wrapper">
+            <div class="ring ring-1"></div>
+            <div class="planet"></div>
+            <div class="astronaut astro-1">👩‍🚀</div>
+            <div class="astronaut astro-2">👨‍🚀</div>
+        </div>
+
+        <div class="mission-box">
+            <div class="mission-title">Misión: 8 Meses Luz</div>
+            <p>Has aterrizado en el corazón de nuestra galaxia.<br>Solo quería decirte: "Te amo". 💜✨</p>
+            <button class="btn-constellation" onclick="verConstelacion()">Constelación</button>
+        </div>
+    </div>
+
+    <svg class="constellation" style="top:20%; right:5%;" viewBox="0 0 100 100">
+        <circle cx="10" cy="10" r="2" fill="white"/>
+        <circle cx="40" cy="20" r="2" fill="white"/>
+        <circle cx="70" cy="10" r="2" fill="white"/>
+        <line x1="10" y1="10" x2="40" y2="20" stroke="white" stroke-width="0.5"/>
+        <line x1="40" y1="20" x2="70" y2="10" stroke="white" stroke-width="0.5"/>
+    </svg>
+
+    <script>
+        // Crear 150 estrellas de fondo aleatorias
+        const starsBox = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.setProperty('--t', (Math.random() * 3 + 2) + 's');
+            starsBox.appendChild(star);
+        }
+
+        function verConstelacion() {
+            alert("✨ Nuestra constelación está escrita en las estrellas. ¡Felices 8 meses! ✨");
+        }
+    </script>
+</body>
+</html>
